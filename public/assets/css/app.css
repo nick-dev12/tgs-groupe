@@ -9581,3 +9581,521 @@ body.home-page .site-header:not(.is-scrolled) .brand-logo {
         box-shadow: 0 20px 54px rgba(3,13,25,0.26);
     }
 }
+/* Hero accueil v6 — système orbital raffiné */
+.hero-cinematic .hero-copy {
+    width: min(37vw, 570px);
+    padding: clamp(24px, 2.8vw, 38px);
+}
+
+.hero-planetary-system {
+    perspective: 1100px;
+}
+
+.hero-planetary-system .hero-orbit-map {
+    inset: 0;
+    z-index: 1;
+    overflow: visible;
+}
+
+.orbital-nebula {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 74%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    opacity: 0.42;
+    background: radial-gradient(circle, rgba(29,95,153,0.2) 0%, rgba(29,95,153,0.08) 48%, rgba(29,95,153,0) 72%);
+    translate: -50% -50%;
+}
+
+.star {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    opacity: 0.42;
+    background: #ffffff;
+    box-shadow: 0 0 14px rgba(255,255,255,0.42);
+    animation: starPulse 3.8s ease-in-out infinite;
+}
+
+.star-one {
+    top: 8%;
+    left: 22%;
+}
+
+.star-two {
+    top: 18%;
+    right: 9%;
+    width: 3px;
+    height: 3px;
+    animation-delay: -1.2s;
+}
+
+.star-three {
+    right: 23%;
+    bottom: 12%;
+    width: 5px;
+    height: 5px;
+    animation-delay: -2.1s;
+}
+
+.hero-planetary-system .tgs-planet {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: min(270px, 40%);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+}
+
+.hero-planetary-system .planet-halo {
+    position: absolute;
+    inset: -24%;
+    z-index: 0;
+    border-radius: 50%;
+    opacity: 0.52;
+    background: radial-gradient(circle, rgba(29,95,153,0.24) 0%, rgba(243,156,18,0.08) 44%, rgba(29,95,153,0) 72%);
+    animation: haloPulse 6.5s ease-in-out infinite;
+}
+
+.hero-planetary-system .planet-sphere {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.42);
+    border-radius: 50%;
+    background: #0d2742;
+    box-shadow:
+        inset -30px -36px 62px rgba(3,13,25,0.28),
+        inset 16px 14px 34px rgba(255,255,255,0.12),
+        0 38px 96px rgba(3,13,25,0.42),
+        0 0 0 1px rgba(255,255,255,0.08);
+}
+
+.hero-planetary-system .planet-surface {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    transform: scale(1.12);
+    animation: planetSurfaceDrift 28s ease-in-out infinite alternate;
+}
+
+.hero-planetary-system .planet-shade {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+        radial-gradient(circle at 28% 20%, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0) 27%),
+        radial-gradient(circle at 70% 82%, rgba(3,13,25,0.28) 0%, rgba(3,13,25,0.04) 58%),
+        linear-gradient(135deg, rgba(7,25,45,0.03) 0%, rgba(7,25,45,0.13) 54%, rgba(3,13,25,0.28) 100%);
+}
+
+.hero-planetary-system .service-orbit {
+    --orbit-duration: 72s;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 6;
+    width: 64%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: -50% -50%;
+    pointer-events: none;
+    animation: orbitForward var(--orbit-duration) linear infinite;
+}
+
+.hero-planetary-system .orbit-outer {
+    width: 82%;
+}
+
+.hero-planetary-system .service-orbit::before {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255,255,255,0.17);
+    border-radius: inherit;
+    content: "";
+    opacity: 0.82;
+    box-shadow: inset 0 0 18px rgba(255,255,255,0.018);
+}
+
+.hero-planetary-system .orbit-outer::before {
+    border-color: rgba(255,255,255,0.12);
+}
+
+.hero-planetary-system .planet-moon.orbit-north {
+    top: 0;
+    left: 50%;
+}
+
+.hero-planetary-system .planet-moon.orbit-south {
+    top: 100%;
+    left: 50%;
+}
+
+.hero-planetary-system .planet-moon.orbit-east {
+    top: 50%;
+    left: 100%;
+}
+
+.hero-planetary-system .planet-moon.orbit-west {
+    top: 50%;
+    left: 0;
+}
+
+.hero-planetary-system .node-technologies {
+    --service-color: var(--blue);
+    --service-soft: rgba(23,63,104,0.18);
+}
+
+.hero-planetary-system .node-studio {
+    --service-color: var(--red);
+    --service-soft: rgba(227,27,35,0.16);
+}
+
+.hero-planetary-system .node-academie {
+    --service-color: var(--orange);
+    --service-soft: rgba(243,156,18,0.18);
+}
+
+.hero-planetary-system .node-orientation {
+    --service-color: var(--blue-bright);
+    --service-soft: rgba(29,95,153,0.17);
+}
+
+.hero-planetary-system .hero-service-node.planet-moon {
+    position: absolute;
+    z-index: 7;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: center;
+    justify-items: center;
+    row-gap: 2px;
+    width: clamp(98px, 8.2vw, 118px);
+    height: clamp(98px, 8.2vw, 118px);
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid rgba(255,255,255,0.34);
+    border-radius: 50%;
+    color: var(--text);
+    text-align: center;
+    text-decoration: none;
+    background: radial-gradient(circle at 30% 20%, rgba(12,35,61,0.56) 0%, rgba(7,25,45,0.38) 46%, rgba(3,13,25,0.28) 100%);
+    box-shadow:
+        inset -13px -16px 25px rgba(3,13,25,0.18),
+        inset 8px 8px 15px rgba(255,255,255,0.16),
+        0 22px 54px rgba(3,13,25,0.28);
+    translate: -50% -50%;
+    pointer-events: auto;
+    transition: box-shadow 180ms ease, background 180ms ease;
+    animation: counterForward var(--orbit-duration) linear infinite;
+}
+
+.hero-planetary-system .planet-bg {
+    position: absolute;
+    inset: 4px;
+    z-index: 0;
+    width: calc(100% - 8px);
+    height: calc(100% - 8px);
+    border-radius: 50%;
+    object-fit: cover;
+    opacity: 0.58;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+}
+
+.hero-planetary-system .hero-service-node.planet-moon::before {
+    position: absolute;
+    inset: 4px;
+    z-index: 1;
+    border-radius: 50%;
+    content: "";
+    background: linear-gradient(145deg, rgba(4,16,29,0.66) 0%, rgba(7,25,45,0.48) 52%, rgba(3,13,25,0.56) 100%);
+    pointer-events: none;
+}
+
+.hero-planetary-system .hero-service-node.planet-moon::after {
+    position: absolute;
+    top: 8%;
+    left: 13%;
+    z-index: 2;
+    width: 52%;
+    height: 28%;
+    border-radius: 50%;
+    content: "";
+    opacity: 0.32;
+    background: linear-gradient(135deg, rgba(255,255,255,0.46) 0%, rgba(255,255,255,0.06) 100%);
+    pointer-events: none;
+    transform: rotate(-18deg);
+}
+
+.hero-planetary-system .hero-service-node.planet-moon:hover,
+.hero-planetary-system .hero-service-node.planet-moon:focus-visible {
+    background: radial-gradient(circle at 30% 20%, rgba(18,48,82,0.62) 0%, rgba(7,25,45,0.46) 48%, rgba(3,13,25,0.34) 100%);
+    box-shadow:
+        inset -13px -16px 25px rgba(3,13,25,0.16),
+        inset 8px 8px 15px rgba(255,255,255,0.2),
+        0 26px 64px rgba(3,13,25,0.34),
+        0 0 0 10px var(--service-soft);
+}
+
+.hero-planetary-system .hero-service-node.planet-moon > span.planet-icon {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-row: auto;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255,255,255,0.46);
+    border-radius: 50%;
+    color: var(--service-color);
+    background: rgba(255,255,255,0.78);
+    box-shadow: 0 7px 18px rgba(3,13,25,0.08);
+    font-size: 0;
+}
+
+.hero-planetary-system .hero-service-node.planet-moon > span.planet-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.hero-planetary-system .hero-service-node.planet-moon strong {
+    position: relative;
+    z-index: 3;
+    max-width: 100%;
+    overflow: hidden;
+    color: #ffffff;
+    font-size: clamp(0.66rem, 0.76vw, 0.76rem);
+    font-weight: 840;
+    letter-spacing: 0.025em;
+    line-height: 1.05;
+    text-overflow: ellipsis;
+    text-shadow: 0 2px 9px rgba(3,13,25,0.72);
+    white-space: nowrap;
+}
+
+.hero-planetary-system .planet-moon .orbit-description {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    z-index: 20;
+    display: block;
+    width: max-content;
+    max-width: 172px;
+    margin: 0;
+    overflow: visible;
+    padding: 7px 11px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 999px;
+    color: #ffffff;
+    background: rgba(7,25,45,0.9);
+    box-shadow: 0 14px 34px rgba(3,13,25,0.24);
+    font-size: 0.65rem;
+    font-weight: 730;
+    letter-spacing: 0.025em;
+    line-height: 1.1;
+    opacity: 0;
+    pointer-events: none;
+    text-overflow: clip;
+    text-transform: none;
+    transition: opacity 180ms ease, translate 180ms ease;
+    translate: -50% -4px;
+    white-space: normal;
+}
+
+.hero-planetary-system .planet-moon.orbit-south .orbit-description {
+    top: auto;
+    bottom: calc(100% + 10px);
+}
+
+.hero-planetary-system .planet-moon:hover .planet-bg,
+.hero-planetary-system .planet-moon:focus-visible .planet-bg {
+    opacity: 0.7;
+}
+
+.hero-planetary-system .planet-moon:hover .orbit-description,
+.hero-planetary-system .planet-moon:focus-visible .orbit-description {
+    opacity: 1;
+    translate: -50% 0;
+}
+
+@keyframes orbitForward {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes counterForward {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+@keyframes planetSurfaceDrift {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1.12);
+    }
+    50% {
+        transform: translate3d(-2.5%, 1.5%, 0) scale(1.17);
+    }
+    100% {
+        transform: translate3d(2%, -1%, 0) scale(1.12);
+    }
+}
+
+@keyframes haloPulse {
+    0%, 100% {
+        opacity: 0.42;
+        transform: scale(0.96);
+    }
+    50% {
+        opacity: 0.62;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes starPulse {
+    0%, 100% {
+        opacity: 0.32;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 0.72;
+        transform: scale(1.25);
+    }
+}
+
+@media (max-width: 1080px) {
+    .hero-cinematic .hero-planetary-system {
+        display: block;
+        order: -1;
+        width: min(620px, 100%);
+        height: clamp(450px, 72vw, 560px);
+        margin: 0 auto;
+    }
+
+    .hero-planetary-system .orbit-inner {
+        width: 64%;
+    }
+
+    .hero-planetary-system .orbit-outer {
+        width: 84%;
+    }
+
+    .hero-planetary-system .tgs-planet {
+        width: min(270px, 42%);
+    }
+
+    .hero-planetary-system .hero-service-node.planet-moon {
+        width: 102px;
+        height: 102px;
+    }
+
+    .hero-planetary-system .hero-service-node.planet-moon strong {
+        font-size: 0.62rem;
+    }
+}
+
+@media (max-width: 720px) {
+    .hero-cinematic .hero-copy {
+        width: min(720px, 100%);
+    }
+
+    .hero-cinematic .hero-planetary-system {
+        height: clamp(350px, 105vw, 420px);
+    }
+
+    .hero-planetary-system .service-orbit {
+        animation: none;
+    }
+
+    .hero-planetary-system .orbit-inner {
+        width: 86%;
+        transform: rotate(45deg);
+    }
+
+    .hero-planetary-system .orbit-outer {
+        width: 90%;
+        transform: rotate(45deg);
+    }
+
+    .hero-planetary-system .hero-service-node.planet-moon {
+        width: 78px;
+        height: 78px;
+        padding: 5px;
+        animation: none;
+        transform: rotate(-45deg);
+    }
+
+    .hero-planetary-system .tgs-planet {
+        width: clamp(142px, 44%, 160px);
+    }
+
+    .hero-planetary-system .hero-service-node.planet-moon > span.planet-icon {
+        width: 26px;
+        height: 26px;
+    }
+
+    .hero-planetary-system .hero-service-node.planet-moon > span.planet-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .hero-planetary-system .hero-service-node.planet-moon strong {
+        font-size: 0.5rem;
+        letter-spacing: 0.01em;
+    }
+
+    .hero-planetary-system .planet-bg {
+        opacity: 0.5;
+    }
+
+    .hero-planetary-system .planet-moon .orbit-description {
+        display: none;
+    }
+
+}
+
+@media (max-width: 420px) {
+    .hero-cinematic .hero-planetary-system {
+        height: 350px;
+    }
+
+    .hero-planetary-system .tgs-planet {
+        width: 142px;
+    }
+
+    .hero-planetary-system .hero-service-node.planet-moon {
+        width: 78px;
+        height: 78px;
+        padding: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-planetary-system .service-orbit,
+    .hero-planetary-system .service-orbit .planet-moon,
+    .hero-planetary-system .planet-surface,
+    .hero-planetary-system .planet-halo,
+    .hero-planetary-system .star {
+        animation: none !important;
+    }
+}
