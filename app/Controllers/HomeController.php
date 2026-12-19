@@ -35,6 +35,7 @@ final class HomeController
             'ogImage' => $seo['image'] ?? 'img/og/home.jpg',
             'ogImageAlt' => $seo['image_alt'] ?? 'Équipe Taysir en réunion de conseil dans un bureau à Dakar.',
             'schemaGraph' => $this->seoBuilder->homeGraph($site, $homeData),
+            'bodyClass' => 'home-page',
         ]));
     }
 }

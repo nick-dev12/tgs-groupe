@@ -71,7 +71,7 @@ if (isset($schemaGraph) && is_array($schemaGraph) && $schemaGraph !== []) {
     <script type="application/ld+json"><?= $schemaJson ?></script>
     <?php endif; ?>
 </head>
-<body>
+<body class="<?= e($bodyClass ?? '') ?>">
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <div class="page-atmosphere" aria-hidden="true"></div>
     <?= $this->partial('partials/header', ['site' => $site]) ?>
