@@ -64,9 +64,9 @@ if (isset($schemaGraph) && is_array($schemaGraph) && $schemaGraph !== []) {
     <meta name="twitter:image" content="<?= e($ogImageUrl) ?>">
     <meta name="twitter:image:alt" content="<?= e($ogImageAlt) ?>">
     <link rel="icon" type="image/png" href="<?= e(asset('img/taysir-favicon.png')) ?>">
-    <link rel="preload" href="<?= e(asset('css/app.css')) ?>" as="style">
-    <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
-    <script src="<?= e(asset('js/app.js')) ?>" defer></script>
+    <link rel="preload" href="<?= e(versioned_asset('css/app.css')) ?>" as="style">
+    <link rel="stylesheet" href="<?= e(versioned_asset('css/app.css')) ?>">
+    <script src="<?= e(versioned_asset('js/app.js')) ?>" defer></script>
     <?php if ($schemaJson !== null && $schemaJson !== false): ?>
     <script type="application/ld+json"><?= $schemaJson ?></script>
     <?php endif; ?>

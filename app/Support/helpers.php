@@ -55,6 +55,21 @@ if (!function_exists('asset')) {
     }
 }
 
+if (!function_exists('versioned_asset')) {
+    function versioned_asset(string $path): string
+    {
+        $path = ltrim($path, '/');
+        $url = asset($path);
+        $file = base_path('public/assets/' . $path);
+
+        if (is_file($file)) {
+            $url .= '?v=' . substr((string) sha1_file($file), 0, 12);
+        }
+
+        return $url;
+    }
+}
+
 
 if (!function_exists('app_url')) {
     function app_url(): string
