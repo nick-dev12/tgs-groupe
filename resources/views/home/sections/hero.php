@@ -56,16 +56,6 @@ $serviceNodes = [
             </h1>
             <p class="hero-lead"><?= e($hero['lead'] ?? '') ?></p>
 
-            <div class="hero-actions">
-                <a class="button button-primary magnetic" href="<?= e($hero['primary_cta']['url'] ?? '#contact') ?>">
-                    <?= e($hero['primary_cta']['label'] ?? 'Démarrer') ?>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-                </a>
-                <a class="button button-ghost" href="<?= e($hero['secondary_cta']['url'] ?? '#ecosysteme') ?>">
-                    <?= e($hero['secondary_cta']['label'] ?? 'Explorer') ?>
-                </a>
-            </div>
-
             <div class="hero-proof" aria-label="Repères de l’écosystème Taysir">
                 <div>
                     <strong><?= e($hero['network_count'] ?? '04') ?></strong>
