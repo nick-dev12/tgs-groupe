@@ -1,0 +1,17 @@
+.env
+/vendor/
+/node_modules/
+/storage/cache/*
+/storage/logs/*
+/storage/messages/*
+!/storage/cache/.gitkeep
+!/storage/logs/.gitkeep
+!/storage/messages/.gitkeep
+.DS_Store
+Thumbs.db
+
+# Archives, documents et sources brutes non nécessaires au déploiement
+/taysirgroupservice.WordPress.*.xml
+/Omniscience_et_libre_arbitre.docx
+/images-generees/
+/prompts/**/*.png
