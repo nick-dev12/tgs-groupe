@@ -27,26 +27,12 @@ $primaryUrl = trim((string) ($service['external_url'] ?? '')) !== '' ? (string) 
                 </h1>
             </div>
 
-            <div class="orientation-boarding-panel reveal" data-motion="up" style="--delay: 160ms">
-                <div class="orientation-panel-main">
-                    <span class="orientation-panel-label">carte d’embarquement projet</span>
-                    <p><?= e($service['lead'] ?? '') ?></p>
-                    <div class="service-actions">
-                        <a class="button button-primary" href="<?= e($primaryUrl) ?>">
-                            <?= e($service['primary_cta'] ?? 'Parler au service') ?>
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-                        </a>
-                        <a class="button button-ghost" href="#orientation-route"><?= e($service['secondary_cta'] ?? 'Explorer') ?></a>
-                    </div>
-                </div>
-                <div class="orientation-panel-stats" aria-label="Indicateurs du service">
-                    <?php foreach (($service['stats'] ?? []) as $index => $stat): ?>
-                        <div>
-                            <strong><?= e($stat['value']) ?></strong>
-                            <span><?= e($stat['label']) ?></span>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
+            <div class="orientation-start-strip reveal" data-motion="up" style="--delay: 160ms">
+                <span class="orientation-panel-label">carte d’embarquement projet</span>
+                <a class="button button-primary" href="<?= e($primaryUrl) ?>">
+                    <?= e($service['primary_cta'] ?? 'Parler au service') ?>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                </a>
             </div>
 
             <div class="orientation-visual-atlas reveal" data-motion="right" style="--delay: 120ms">

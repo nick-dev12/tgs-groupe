@@ -5859,47 +5859,15 @@ html.js .scroll-float {
     transform: rotate(-1deg);
 }
 
-.orientation-boarding-panel {
+.orientation-start-strip {
     position: absolute;
-    bottom: 34px;
+    bottom: 40px;
     left: 0;
     z-index: 7;
-    display: grid;
-    grid-template-columns: 1fr 190px;
-    width: 760px;
-    overflow: hidden;
-    border: 6px solid #ffffff;
-    border-radius: 30px;
-    background: #ffffff;
-    box-shadow: 0 30px 76px rgba(8,47,85,0.17);
-    transform: rotate(-0.7deg);
-}
-
-.orientation-boarding-panel::before {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    right: 188px;
-    width: 2px;
-    content: "";
-    background-image: linear-gradient(rgba(18,62,104,0.26) 45%, transparent 45%);
-    background-size: 2px 14px;
-}
-
-.orientation-boarding-panel::after {
-    position: absolute;
-    top: 50%;
-    right: 178px;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    content: "";
-    background: #f2fbff;
-    transform: translateY(-50%);
-}
-
-.orientation-panel-main {
-    padding: 27px 28px 25px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
 }
 
 .orientation-panel-label {
@@ -5911,56 +5879,6 @@ html.js .scroll-float {
     font-size: 0.62rem;
     font-weight: 900;
     letter-spacing: 0.13em;
-    text-transform: uppercase;
-}
-
-.orientation-panel-main p {
-    max-width: 500px;
-    margin: 16px 0 0;
-    color: var(--muted);
-    font-size: 0.96rem;
-    line-height: 1.65;
-}
-
-.orientation-panel-main .service-actions {
-    margin-top: 19px;
-}
-
-.orientation-panel-stats {
-    display: grid;
-    align-content: stretch;
-    background: var(--atlas-navy);
-}
-
-.orientation-panel-stats > div {
-    display: grid;
-    place-items: center;
-    align-content: center;
-    min-height: 66px;
-    padding: 10px;
-    color: #ffffff;
-    text-align: center;
-}
-
-.orientation-panel-stats > div + div {
-    border-top: 1px solid rgba(255,255,255,0.16);
-}
-
-.orientation-panel-stats strong {
-    font-family: var(--font-condensed);
-    font-size: 1.22rem;
-    font-weight: 900;
-    line-height: 1;
-}
-
-.orientation-panel-stats span {
-    max-width: 115px;
-    margin-top: 4px;
-    color: rgba(255,255,255,0.72);
-    font-size: 0.52rem;
-    font-weight: 820;
-    letter-spacing: 0.07em;
-    line-height: 1.18;
     text-transform: uppercase;
 }
 
@@ -7393,7 +7311,7 @@ html.js .scroll-float {
     }
 
     .studio-copy-note,
-    .orientation-boarding-panel {
+    .orientation-start-strip {
         position: relative;
         right: auto;
         bottom: auto;
@@ -7420,7 +7338,7 @@ html.js .scroll-float {
         margin-top: -18px;
     }
 
-    .orientation-boarding-panel {
+    .orientation-start-strip {
         order: 2;
     }
 
@@ -7780,8 +7698,7 @@ html.js .scroll-float {
 
     .tech-lab-copy > p,
     .studio-copy-note p,
-    .academie-title-center > p,
-    .orientation-panel-main p {
+    .academie-title-center > p {
         font-size: 0.92rem;
         line-height: 1.65;
     }
@@ -7960,37 +7877,6 @@ html.js .scroll-float {
 
     .studio-sticker-stats {
         margin-top: -8px;
-    }
-
-    .orientation-boarding-panel {
-        grid-template-columns: 1fr;
-        border-width: 4px;
-    }
-
-    .orientation-boarding-panel::before,
-    .orientation-boarding-panel::after {
-        display: none;
-    }
-
-    .orientation-panel-main {
-        padding: 22px 20px;
-    }
-
-    .orientation-panel-stats {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .orientation-panel-stats > div {
-        min-height: 72px;
-    }
-
-    .orientation-panel-stats > div + div {
-        border-top: 0;
-        border-left: 1px solid rgba(255,255,255,0.16);
-    }
-
-    .orientation-panel-stats span {
-        font-size: 0.45rem;
     }
 
     .academie-title-center {
@@ -8526,7 +8412,7 @@ html.js .scroll-float {
     .studio-copy-note,
     .academie-title-center,
     .orientation-title-poster,
-    .orientation-boarding-panel,
+    .orientation-start-strip,
     .contact-copy,
     .contact-form-shell {
         min-width: 0;
