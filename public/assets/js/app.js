@@ -97,6 +97,42 @@ document.documentElement.classList.add('js');
             });
         });
 
+        const typewriter = document.querySelector('[data-typewriter]');
+        if (typewriter) {
+            const fullText = typewriter.textContent.replace(/\s+/g, ' ').trim();
+            if (fullText) {
+                const measuredWidth = typewriter.getBoundingClientRect().width;
+                typewriter.setAttribute('aria-label', fullText);
+                if (measuredWidth > 0) {
+                    typewriter.style.minWidth = `${Math.ceil(measuredWidth)}px`;
+                }
+
+                const typedText = document.createElement('span');
+                typedText.className = 'typewriter-text';
+                typedText.setAttribute('aria-hidden', 'true');
+                const caret = document.createElement('span');
+                caret.className = 'typewriter-caret';
+                caret.setAttribute('aria-hidden', 'true');
+                typewriter.textContent = '';
+                typewriter.append(typedText, caret);
+
+                let characterIndex = 0;
+                const typeNextCharacter = () => {
+                    characterIndex += 1;
+                    typedText.textContent = fullText.slice(0, characterIndex);
+                    if (characterIndex < fullText.length) {
+                        window.setTimeout(typeNextCharacter, 34);
+                    } else {
+                        window.setTimeout(() => {
+                            typewriter.classList.add('is-complete');
+                            typewriter.style.minWidth = '';
+                        }, 620);
+                    }
+                };
+                window.setTimeout(typeNextCharacter, 1040);
+            }
+        }
+
         const hero = document.querySelector('[data-hero]');
         const parallax = document.querySelector('[data-parallax]');
         if (hero && parallax) {

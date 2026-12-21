@@ -47,7 +47,7 @@ $orbitalGroups = [
     <div class="hero-backdrop" aria-hidden="true">
         <img class="hero-bg"
             src="<?= e(asset('img/editorial/dakar-littoral-hero-1600.webp')) ?>"
-            srcset="<?= e(asset('img/editorial/dakar-littoral-720.webp')) ?> 720w, <?= e(asset('img/editorial/dakar-littoral-hero-1600.webp')) ?> 1600w, <?= e(asset('img/editorial/dakar-littoral-hero-2200.webp')) ?> 2200w"
+            srcset="<?= e(asset('img/editorial/dakar-littoral-hero-1600.webp')) ?> 1600w, <?= e(asset('img/editorial/dakar-littoral-hero-2200.webp')) ?> 2200w"
             sizes="100vw"
             width="1600" height="900"
             fetchpriority="high" decoding="async" alt="">
@@ -65,7 +65,7 @@ $orbitalGroups = [
             <h1>
                 <span class="hero-title-line">Créer,</span>
                 <span class="hero-title-line">digitaliser,</span>
-                <span class="hero-title-line hero-title-accent">former &amp; accompagner.</span>
+                <span class="hero-title-line hero-title-accent" data-typewriter>former &amp; accompagner.</span>
             </h1>
             <p class="hero-lead"><?= e($hero['lead'] ?? '') ?></p>
 
