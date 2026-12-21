@@ -20,6 +20,7 @@ final class SeoController
             'User-agent: *',
             'Allow: /',
             'Disallow: /api/',
+            'Disallow: /developer',
             '',
             'Sitemap: ' . absolute_url('/sitemap.xml'),
             '',

@@ -47,6 +47,11 @@ final class Response
         return $this->status;
     }
 
+    public function content(): string
+    {
+        return $this->content;
+    }
+
     public function send(): void
     {
         http_response_code($this->status);

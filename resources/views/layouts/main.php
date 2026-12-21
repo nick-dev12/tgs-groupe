@@ -81,5 +81,31 @@ if (isset($schemaGraph) && is_array($schemaGraph) && $schemaGraph !== []) {
     </main>
     <?= $this->partial('partials/footer', ['site' => $site]) ?>
     <div class="toast" data-toast role="status" aria-live="polite"></div>
+    <?php
+    $devSession = \App\Services\DeveloperAuth::current();
+    if ($devSession):
+        $devUri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+        $devBase = app_base_path();
+        if ($devBase !== '' && str_starts_with($devUri, $devBase)) {
+            $devUri = substr($devUri, strlen($devBase)) ?: '/';
+        }
+        $devPage = '/' . trim($devUri, '/');
+        $devPage = $devPage === '/' ? '/' : rtrim($devPage, '/');
+        $devOverrides = [];
+        foreach (\App\Services\DevOverrideStore::forPage($devPage) as $devEntry) {
+            if (is_array($devEntry) && isset($devEntry['domPath'], $devEntry['type'])) {
+                $devOverrides[] = ['domPath' => $devEntry['domPath'], 'type' => $devEntry['type']];
+            }
+        }
+    ?>
+    <div id="tgs-dev-config" hidden
+        data-email="<?= e($devSession['email']) ?>"
+        data-csrf="<?= e($devSession['csrf']) ?>"
+        data-page="<?= e($devPage) ?>"
+        data-base="<?= e($devBase) ?>"
+        data-overrides="<?= e(json_encode($devOverrides, JSON_UNESCAPED_SLASHES) ?: '[]') ?>"></div>
+    <link rel="stylesheet" href="<?= e(versioned_asset('css/dev-editor.css')) ?>">
+    <script src="<?= e(versioned_asset('js/dev-editor.js')) ?>" defer></script>
+    <?php endif; ?>
 </body>
 </html>

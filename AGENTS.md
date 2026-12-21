@@ -12,3 +12,13 @@
 - Ne jamais réimporter les commentaires de l’export WordPress : ils contiennent beaucoup de spam.
 - Les fichiers médias de l’ancien WordPress ne sont pas présents localement, sauf le logo officiel fourni depuis par l’utilisateur ; ne pas copier les assets du thème commercial Digalu.
 - `taysir-technologies.com` a actuellement un problème de certificat/accès : ne pas réactiver son lien externe avant correction. `etaysir.com` reste lié à la demande explicite de l’utilisateur malgré l’état actuel du domaine.
+
+## Mode développeur (édition inline)
+
+- Page de connexion : `/developer` (noindex, exclue du sitemap et de robots.txt).
+- OTP à 6 chiffres envoyé à l'e-mail maître `DEV_MASTER_EMAIL` (`.env`) ; après activation, l'e-mail est autorisé durablement et réactive le mode sans nouveau code (exigence explicite de l'utilisateur).
+- Services clés : `app/Services/DeveloperAuth.php` (OTP/sessions/fichiers JSON dans `storage/developer/`), `SmtpMailer.php` (SMTP natif ; si `SMTP_HOST` vide, les mails sont simulés dans `storage/logs/mail.log`), `DevOverrideStore.php` + `HtmlOverrides.php` (remplacements texte/image par chemin DOM, appliqués côté serveur via `DevOverridesMiddleware`).
+- Images téléversées : `storage/uploads/`, servies par `/media/{name}` ; persistance assurée car toute la racine `storage/` est partagée entre releases sur le VPS.
+- Interface d'édition : `public/assets/js/dev-editor.js` + `css/dev-editor.css`, injectée dans `layouts/main` uniquement avec session active (pas d'inline — CSP `script-src 'self'`).
+- Identifiants SMTP et notes serveur : `DEV-README-SECRETS.md` (local, ignoré par Git — ne jamais committer).
+- Attention `php -S` : `public/router.php` force `SCRIPT_NAME=/index.php` pour les routes contenant un point (ex. `/media/img_x.png`).

@@ -15,3 +15,11 @@ Thumbs.db
 /Omniscience_et_libre_arbitre.docx
 /images-generees/
 /prompts/**/*.png
+
+# Mode développeur — données dynamiques et secrets
+/storage/developer/
+/storage/overrides/
+/storage/uploads/
+/storage/logs/mail.log
+/storage/logs/developer.log
+/DEV-README-SECRETS.md
