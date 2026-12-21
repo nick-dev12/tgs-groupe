@@ -1,5 +1,6 @@
 <?php
 $directions = ['left', 'down', 'right', 'left', 'down', 'right'];
+$primaryUrl = trim((string) ($service['external_url'] ?? '')) !== '' ? (string) $service['external_url'] : url('/#contact');
 ?>
 <div class="service-page orientation-atlas-page">
     <section class="orientation-atlas-hero">
@@ -31,7 +32,7 @@ $directions = ['left', 'down', 'right', 'left', 'down', 'right'];
                     <span class="orientation-panel-label">carte d’embarquement projet</span>
                     <p><?= e($service['lead'] ?? '') ?></p>
                     <div class="service-actions">
-                        <a class="button button-primary" href="<?= e(url('/#contact')) ?>">
+                        <a class="button button-primary" href="<?= e($primaryUrl) ?>">
                             <?= e($service['primary_cta'] ?? 'Parler au service') ?>
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
                         </a>
@@ -160,7 +161,7 @@ $directions = ['left', 'down', 'right', 'left', 'down', 'right'];
                 <h2><?= e($service['cta_title'] ?? '') ?></h2>
                 <p><?= e($service['cta_text'] ?? '') ?></p>
             </div>
-            <a class="button button-primary" href="<?= e(url('/#contact')) ?>">
+            <a class="button button-primary" href="<?= e($primaryUrl) ?>">
                 <?= e($service['primary_cta'] ?? 'Parler au service') ?>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </a>

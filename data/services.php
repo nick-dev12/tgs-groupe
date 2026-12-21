@@ -162,8 +162,9 @@ return [
         'accent' => 'blue-light',
         'image' => ['orientation/orientation-mobility-consult', 'Une conseillère analyse un dossier de mobilité avec un étudiant dans un bureau lumineux.'],
         'icon' => 'icone-orientation-trim',
-        'primary_cta' => 'Évaluer mon projet',
+        'primary_cta' => 'Commencer',
         'secondary_cta' => 'Comprendre le parcours',
+        'external_url' => 'https://taysir-orientation.com/',
         'stats' => [
             ['value' => '01', 'label' => 'interlocuteur dédié'],
             ['value' => '5+', 'label' => 'étapes accompagnées'],

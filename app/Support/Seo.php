@@ -193,6 +193,8 @@ final class Seo
             ];
         }
 
+        $externalUrl = trim((string) ($service['external_url'] ?? ''));
+
         return array_filter([
             '@type' => 'Service',
             '@id' => $canonical . '#service',
@@ -200,6 +202,7 @@ final class Seo
             'serviceType' => $service['eyebrow'] ?? null,
             'description' => $seo['description'] ?? $service['lead'] ?? null,
             'url' => $canonical,
+            'sameAs' => $externalUrl !== '' ? $externalUrl : null,
             'image' => absolute_asset((string) ($seo['image'] ?? 'img/og/home.jpg')),
             'provider' => ['@id' => absolute_url('/#organization')],
             'areaServed' => [
