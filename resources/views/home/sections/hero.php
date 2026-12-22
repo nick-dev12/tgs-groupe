@@ -111,17 +111,6 @@ $orbitalGroups = [
                 </div>
             <?php endforeach; ?>
 
-            <div class="hu-orbit-badge" aria-hidden="true">
-                <svg viewBox="0 0 120 120">
-                    <defs>
-                        <path id="hu-badge-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"></path>
-                    </defs>
-                    <text><textPath href="#hu-badge-circle">TAYSIR GROUP SERVICES ✦ DAKAR ✦ DEPUIS LE TERRAIN ✦ </textPath></text>
-                </svg>
-                <span class="hu-badge-center">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m-6-6 6 6 6-6"/></svg>
-                </span>
-            </div>
         </div>
     </div>
 
