@@ -10368,3 +10368,1440 @@ html.js .hero-planetary-system .orbit-west {
         animation: none !important;
     }
 }
+
+/* ============================================================
+   HOME UNIVERSE — redesign immersif de la page d'accueil
+   Direction : typographie massive mixte, stickers, blobs,
+   annotations manuscrites, numérotation éditoriale géante.
+   Tout est scopé sous body.home-page.
+   ============================================================ */
+
+@font-face {
+    font-family: 'Anton';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/anton-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'Anton';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/anton-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Caveat';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../fonts/caveat-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'Caveat';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../fonts/caveat-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+body.home-page {
+    --font-impact: 'Anton', var(--font-condensed);
+    --font-hand: 'Caveat', 'Segoe Script', cursive;
+    --ink: #14283f;
+}
+
+/* ---------- Typographie éditoriale mixte des titres de section ---------- */
+
+.home-page .hu-section-title {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    line-height: 0.94;
+}
+
+.home-page .hu-title-solid {
+    font-family: var(--font-impact);
+    font-size: clamp(2.5rem, 6.2vw, 5.1rem);
+    font-weight: 400;
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.home-page .hu-title-script {
+    font-family: var(--font-hand);
+    font-size: clamp(2.2rem, 5vw, 4.2rem);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--red);
+    rotate: -2deg;
+    translate: clamp(8px, 2vw, 28px) -0.18em;
+    transform-origin: left center;
+}
+
+/* ---------- Numérotation éditoriale géante ---------- */
+
+.home-page .hu-section-number {
+    position: absolute;
+    top: clamp(18px, 4vw, 54px);
+    right: clamp(8px, 3vw, 40px);
+    z-index: 0;
+    pointer-events: none;
+    font-family: var(--font-impact);
+    font-size: clamp(5.5rem, 13vw, 12.5rem);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(23, 63, 104, 0.14);
+    user-select: none;
+}
+
+.home-page .ecosystem-section,
+.home-page .mission-section,
+.home-page .method-section,
+.home-page .projects-section,
+.home-page .proof-section,
+.home-page .faq-section,
+.home-page .contact-section {
+    position: relative;
+}
+
+/* ---------- Annotations manuscrites ---------- */
+
+.home-page .hu-hand {
+    font-family: var(--font-hand);
+    font-size: clamp(1.3rem, 2.1vw, 1.7rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--blue-bright);
+}
+
+.home-page .hu-hand-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    rotate: -3deg;
+}
+
+.home-page .hu-hand-note svg {
+    width: 54px;
+    height: 36px;
+    flex: none;
+    stroke: var(--blue-bright);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.home-page .hu-hand-note-inline {
+    margin-top: 14px;
+}
+
+/* ============================================================
+   HERO — typographie massive & composition d'ouverture
+   ============================================================ */
+
+.home-page .hu-hero-title {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    line-height: 0.92;
+}
+
+.home-page .hero-cinematic h1 .hero-title-line {
+    display: block;
+}
+
+.home-page .hu-line-solid,
+.home-page .hu-line-outline {
+    font-family: var(--font-impact);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.012em;
+    font-size: clamp(3rem, 7.6vw, 7rem);
+}
+
+.home-page .hu-line-solid {
+    color: var(--ink);
+}
+
+.home-page .hu-line-outline {
+    color: transparent;
+    -webkit-text-stroke: clamp(1.6px, 0.22vw, 2.6px) var(--blue);
+}
+
+.home-page .hu-line-accent {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(1.9rem, 4.4vw, 4rem);
+    line-height: 1.08;
+    color: var(--red);
+    margin-top: clamp(8px, 1.2vw, 18px);
+    text-wrap: balance;
+}
+
+.home-page .hu-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #ffffff;
+    font-size: clamp(0.68rem, 1.4vw, 0.8rem);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: normal;
+}
+
+.home-page .hu-hero-lead {
+    max-width: 560px;
+    font-size: clamp(1rem, 1.5vw, 1.13rem);
+    color: var(--muted-strong);
+}
+
+/* Boutons d'action du hero */
+
+.home-page .hu-hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: clamp(20px, 2.6vw, 32px);
+}
+
+.home-page .hu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 28px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: 0.02em;
+    transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease, color 220ms ease;
+}
+
+.home-page .hu-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 220ms ease;
+}
+
+.home-page .hu-btn:hover svg {
+    transform: translateX(4px);
+}
+
+.home-page .hu-btn-primary {
+    color: #ffffff;
+    background: var(--red);
+    box-shadow: 0 16px 34px rgba(227, 27, 35, 0.28);
+}
+
+.home-page .hu-btn-primary:hover {
+    box-shadow: 0 20px 44px rgba(227, 27, 35, 0.36);
+}
+
+.home-page .hu-btn-ghost {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: inset 0 0 0 1.6px rgba(35, 56, 80, 0.22), 0 10px 26px rgba(24, 45, 71, 0.08);
+}
+
+.home-page .hu-btn-ghost:hover {
+    background: #ffffff;
+    box-shadow: inset 0 0 0 1.6px rgba(35, 56, 80, 0.4), 0 14px 32px rgba(24, 45, 71, 0.13);
+}
+
+/* Chips services sous les CTA */
+
+.home-page .hu-service-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: clamp(22px, 2.8vw, 34px) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home-page .hu-service-chips a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px 9px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: inset 0 0 0 1.4px rgba(35, 56, 80, 0.14), 0 8px 20px rgba(24, 45, 71, 0.07);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--muted-strong);
+    transition: transform 200ms ease, box-shadow 200ms ease, color 200ms ease;
+}
+
+.home-page .hu-service-chips a:hover {
+    transform: translateY(-3px) rotate(-1deg);
+    color: var(--blue);
+    box-shadow: inset 0 0 0 1.4px rgba(29, 95, 153, 0.38), 0 14px 28px rgba(24, 45, 71, 0.12);
+}
+
+.home-page .hu-chip-icon {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #ffffff;
+}
+
+.home-page .hu-service-chips li:nth-child(2) .hu-chip-icon { background: var(--red); }
+.home-page .hu-service-chips li:nth-child(3) .hu-chip-icon { background: var(--orange); }
+.home-page .hu-service-chips li:nth-child(4) .hu-chip-icon { background: var(--blue-bright); }
+
+.home-page .hu-chip-icon svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Badge circulaire rotatif sur la scène orbitale */
+
+.home-page .hu-orbit-badge {
+    position: absolute;
+    right: -18px;
+    bottom: -14px;
+    z-index: 6;
+    width: clamp(92px, 9.5vw, 128px);
+    aspect-ratio: 1;
+    pointer-events: none;
+}
+
+.home-page .hu-orbit-badge > svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    animation: huBadgeSpin 22s linear infinite;
+}
+
+.home-page .hu-orbit-badge text {
+    font-family: var(--font-impact);
+    font-size: 12.5px;
+    letter-spacing: 0.22em;
+    fill: var(--blue);
+}
+
+.home-page .hu-badge-center {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    width: 40%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 10px 22px rgba(227, 27, 35, 0.32);
+}
+
+.home-page .hu-badge-center svg {
+    width: 52%;
+    height: 52%;
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@keyframes huBadgeSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* Note manuscrite en bas du hero */
+
+.home-page .hu-hero-note {
+    position: absolute;
+    left: clamp(20px, 6vw, 96px);
+    bottom: clamp(56px, 7vh, 84px);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    rotate: -4deg;
+    pointer-events: none;
+}
+
+.home-page .hu-hero-note svg {
+    width: 44px;
+    height: 32px;
+    stroke: var(--blue-bright);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Entrées des nouveaux éléments du hero */
+
+html.js .home-page .hu-hero-ctas,
+html.js .home-page .hu-service-chips {
+    opacity: 0;
+    animation: homeHeroSoftRise 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+html.js .home-page .hu-hero-ctas { animation-delay: 1420ms; }
+html.js .home-page .hu-service-chips { animation-delay: 1560ms; }
+
+html.js .home-page .hu-orbit-badge {
+    opacity: 0;
+    scale: 0.6;
+    animation: huBadgeIn 640ms cubic-bezier(0.18, 0.84, 0.24, 1) 1500ms both;
+}
+
+html.js .home-page .hu-hero-note {
+    opacity: 0;
+    animation: homeHeroSoftRise 520ms ease 1780ms both;
+}
+
+@keyframes huBadgeIn {
+    from { opacity: 0; scale: 0.6; }
+    to { opacity: 1; scale: 1; }
+}
+
+/* ============================================================
+   RUBAN MARQUEE — signature dynamique
+   ============================================================ */
+
+.home-page .hu-ribbon {
+    position: relative;
+    z-index: 4;
+    margin: clamp(-30px, -2vw, -14px) 0 clamp(24px, 4vw, 48px);
+    margin-left: -3vw;
+    rotate: -1.6deg;
+    width: 106vw;
+    overflow: hidden;
+    background: var(--blue);
+    box-shadow: 0 18px 44px rgba(23, 63, 104, 0.24);
+    padding: clamp(10px, 1.4vw, 16px) 0;
+}
+
+.home-page .hu-ribbon-track {
+    display: flex;
+    align-items: center;
+    gap: clamp(22px, 3vw, 42px);
+    width: max-content;
+    animation: huRibbonScroll 30s linear infinite;
+}
+
+.home-page .hu-ribbon-word {
+    font-family: var(--font-impact);
+    font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.home-page .hu-ribbon-word-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.6px rgba(255, 255, 255, 0.85);
+}
+
+.home-page .hu-ribbon-star {
+    color: var(--orange);
+    font-size: clamp(1rem, 2vw, 1.6rem);
+}
+
+@keyframes huRibbonScroll {
+    to { transform: translateX(-25%); }
+}
+
+/* ============================================================
+   ÉCOSYSTÈME — noyau blob & cartes sticker numérotées
+   ============================================================ */
+
+.home-page .hu-ecosystem {
+    overflow: clip;
+}
+
+.home-page .hu-system {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(28px, 4.5vw, 64px);
+    align-items: start;
+    margin-top: clamp(34px, 5vw, 64px);
+}
+
+/* Noyau visuel */
+
+.home-page .hu-system-core {
+    position: sticky;
+    top: 110px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.home-page .hu-core-visual {
+    position: relative;
+    padding: clamp(14px, 2vw, 26px);
+}
+
+.home-page .hu-core-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px dashed rgba(29, 95, 153, 0.34);
+    animation: huRingSpin 40s linear infinite;
+}
+
+.home-page .hu-core-ring-two {
+    inset: clamp(-14px, -1vw, -8px);
+    border-color: rgba(243, 156, 18, 0.3);
+    animation-duration: 55s;
+    animation-direction: reverse;
+}
+
+@keyframes huRingSpin {
+    to { transform: rotate(360deg); }
+}
+
+.home-page .hu-core-photo {
+    position: relative;
+    margin: 0;
+    border-radius: 46% 54% 58% 42% / 44% 48% 52% 56%;
+    overflow: hidden;
+    border: clamp(5px, 0.6vw, 8px) solid #ffffff;
+    box-shadow: 0 30px 70px rgba(24, 45, 71, 0.2);
+}
+
+.home-page .hu-core-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 1;
+}
+
+.home-page .hu-core-sticker {
+    position: absolute;
+    right: clamp(-6px, -0.5vw, -2px);
+    bottom: 8%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 18px;
+    border-radius: 18px;
+    rotate: 6deg;
+    background: var(--red);
+    color: #ffffff;
+    box-shadow: 0 16px 34px rgba(227, 27, 35, 0.3), 0 0 0 4px #ffffff;
+}
+
+.home-page .hu-core-sticker strong {
+    font-family: var(--font-impact);
+    font-size: 1.35rem;
+    letter-spacing: 0.08em;
+    line-height: 1;
+}
+
+.home-page .hu-core-sticker span {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+.home-page .hu-core-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-inline: 8px;
+}
+
+.home-page .hu-core-caption strong {
+    font-size: 1.05rem;
+    color: var(--ink);
+}
+
+.home-page .hu-core-caption span {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.home-page .hu-system-core .hu-hand-note {
+    margin-top: 6px;
+    padding-inline: 8px;
+}
+
+/* Cartes pôles */
+
+.home-page .hu-system-cards {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(18px, 2.4vw, 30px);
+    padding-left: clamp(18px, 2.5vw, 34px);
+}
+
+.home-page .hu-cards-thread {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 34px;
+    height: 100%;
+    stroke: rgba(29, 95, 153, 0.3);
+    stroke-width: 2.5;
+    stroke-dasharray: 7 9;
+}
+
+.home-page .hu-pole-card {
+    position: relative;
+    min-width: 0;
+    padding: clamp(22px, 2.6vw, 30px);
+    border-radius: var(--radius-lg);
+    background: #ffffff;
+    border: none;
+    box-shadow: 0 20px 52px rgba(24, 45, 71, 0.11), inset 0 0 0 1px rgba(35, 56, 80, 0.08);
+}
+
+.home-page .hu-pole-1 { margin-right: clamp(0px, 4vw, 60px); }
+.home-page .hu-pole-2 { margin-left: clamp(0px, 5vw, 76px); }
+.home-page .hu-pole-3 { margin-right: clamp(0px, 2.5vw, 36px); }
+.home-page .hu-pole-4 { margin-left: clamp(0px, 3.5vw, 52px); }
+.home-page .hu-pole-5 { margin-right: clamp(0px, 1.5vw, 22px); }
+
+.home-page .hu-pole-number {
+    position: absolute;
+    top: -16px;
+    left: -14px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: clamp(46px, 4.4vw, 58px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    font-family: var(--font-impact);
+    font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+    color: #ffffff;
+    box-shadow: 0 0 0 4px #ffffff, 0 12px 26px rgba(24, 45, 71, 0.2);
+    rotate: -6deg;
+}
+
+.home-page .hu-pole-card[data-accent="blue"] .hu-pole-number { background: var(--blue); }
+.home-page .hu-pole-card[data-accent="blue-light"] .hu-pole-number { background: var(--blue-bright); }
+.home-page .hu-pole-card[data-accent="orange"] .hu-pole-number { background: var(--orange); }
+.home-page .hu-pole-card[data-accent="red"] .hu-pole-number { background: var(--red); }
+.home-page .hu-pole-card[data-accent="gray"] .hu-pole-number { background: var(--gray-accent); }
+
+.home-page .hu-pole-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.home-page .hu-pole-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 54px;
+    height: 54px;
+    border-radius: 17px 20px 15px 22px;
+    background: rgba(23, 63, 104, 0.07);
+    box-shadow: inset 0 0 0 1.4px rgba(35, 56, 80, 0.1);
+}
+
+.home-page .hu-pole-card[data-accent="orange"] .hu-pole-icon { background: rgba(243, 156, 18, 0.12); }
+.home-page .hu-pole-card[data-accent="red"] .hu-pole-icon { background: rgba(227, 27, 35, 0.08); }
+.home-page .hu-pole-card[data-accent="blue-light"] .hu-pole-icon { background: rgba(29, 95, 153, 0.09); }
+
+.home-page .hu-pole-icon img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.home-page .hu-pole-titles {
+    min-width: 0;
+    flex: 1;
+}
+
+.home-page .hu-pole-titles h3 {
+    margin: 0;
+    font-size: clamp(1.06rem, 1.7vw, 1.3rem);
+    line-height: 1.15;
+    color: var(--ink);
+}
+
+.home-page .hu-pole-titles strong {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--blue-bright);
+}
+
+.home-page .hu-pole-status {
+    flex: none;
+    align-self: flex-start;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(23, 63, 104, 0.07);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted-strong);
+    white-space: nowrap;
+}
+
+.home-page .hu-pole-card > p {
+    margin: 0 0 14px;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.home-page .hu-pole-link {
+    font-weight: 700;
+}
+
+/* ============================================================
+   MÉTHODE — photos blob, tickets numérotés, chemin pointillé
+   ============================================================ */
+
+.home-page .hu-method {
+    overflow: clip;
+}
+
+.home-page .hu-method-journey {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(18px, 2.6vw, 34px);
+    margin-top: clamp(40px, 5vw, 70px);
+    padding-top: clamp(24px, 3vw, 44px);
+}
+
+.home-page .hu-method-path {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: clamp(120px, 16vw, 210px);
+    stroke: rgba(23, 63, 104, 0.26);
+    stroke-width: 3;
+    stroke-dasharray: 8 10;
+    pointer-events: none;
+}
+
+.home-page .hu-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+
+.home-page .hu-step-low {
+    margin-top: clamp(28px, 4vw, 64px);
+}
+
+.home-page .hu-step-photo-wrap {
+    position: relative;
+    width: min(100%, 210px);
+}
+
+.home-page .hu-step-photo {
+    margin: 0;
+    border-radius: var(--blob, 50%);
+    overflow: hidden;
+    border: 5px solid #ffffff;
+    box-shadow: 0 20px 46px rgba(24, 45, 71, 0.16);
+}
+
+.home-page .hu-step-photo img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.home-page .hu-step-number {
+    position: absolute;
+    right: -8px;
+    bottom: -6px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    font-family: var(--font-impact);
+    font-size: 1.25rem;
+    color: #ffffff;
+    box-shadow: 0 0 0 4px #ffffff, 0 10px 24px rgba(24, 45, 71, 0.22);
+    rotate: 5deg;
+}
+
+.home-page .hu-step[data-accent="blue"] .hu-step-number { background: var(--blue); }
+.home-page .hu-step[data-accent="red"] .hu-step-number { background: var(--red); }
+.home-page .hu-step[data-accent="orange"] .hu-step-number { background: var(--orange); }
+.home-page .hu-step[data-accent="blue-light"] .hu-step-number { background: var(--blue-bright); }
+
+.home-page .hu-step-ticket {
+    position: relative;
+    width: 100%;
+    margin-top: clamp(16px, 2vw, 24px);
+    padding: 20px 20px 22px;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 16px 40px rgba(24, 45, 71, 0.1), inset 0 0 0 1px rgba(35, 56, 80, 0.08);
+    text-align: center;
+}
+
+.home-page .hu-step-ticket::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 14px;
+    right: 14px;
+    height: 6px;
+    background-image: radial-gradient(circle at 4px 3px, rgba(35, 56, 80, 0.22) 2px, transparent 2.6px);
+    background-size: 14px 6px;
+    background-repeat: repeat-x;
+}
+
+.home-page .hu-step-ticket-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.home-page .hu-step-ticket-head svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.home-page .hu-step-ticket h3 {
+    margin: 8px 0 6px;
+    font-family: var(--font-impact);
+    font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.home-page .hu-step-ticket p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+/* ============================================================
+   MISSION — citation éditoriale, photo blob, piliers tickets
+   ============================================================ */
+
+.home-page .hu-mission .mission-visual {
+    border-radius: 44% 56% 52% 48% / 52% 44% 56% 48%;
+    overflow: hidden;
+    border: clamp(5px, 0.6vw, 8px) solid #ffffff;
+    box-shadow: 0 28px 64px rgba(24, 45, 71, 0.18);
+}
+
+.home-page .hu-mission .mission-quote {
+    rotate: -1.6deg;
+    box-shadow: 0 22px 54px rgba(24, 45, 71, 0.14), 0 0 0 5px #ffffff;
+}
+
+.home-page .hu-mission .mission-quote blockquote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.02rem, 1.6vw, 1.22rem);
+    line-height: 1.5;
+}
+
+.home-page .hu-mission .pillar-card {
+    border-radius: 18px;
+    box-shadow: 0 14px 36px rgba(24, 45, 71, 0.09), inset 0 0 0 1px rgba(35, 56, 80, 0.08);
+}
+
+.home-page .hu-mission .pillar-card > span {
+    font-family: var(--font-impact);
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
+    color: var(--orange);
+}
+
+.home-page .hu-mission .pillar-card:nth-child(2) > span { color: var(--red); }
+.home-page .hu-mission .pillar-card:nth-child(3) > span { color: var(--blue-bright); }
+
+/* ============================================================
+   PROJETS — vitrines inclinées, monogrammes géants
+   ============================================================ */
+
+.home-page .hu-projects .project-card {
+    border-radius: 26px;
+    box-shadow: 0 26px 60px rgba(24, 45, 71, 0.13), inset 0 0 0 1px rgba(35, 56, 80, 0.07);
+    overflow: hidden;
+}
+
+.home-page .hu-projects .project-media {
+    border-radius: 0 0 48% 52% / 0 0 26px 26px;
+    overflow: hidden;
+}
+
+.home-page .hu-projects .project-category {
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--blue);
+    box-shadow: 0 8px 20px rgba(24, 45, 71, 0.16);
+    rotate: -2deg;
+}
+
+.home-page .hu-projects .project-monogram {
+    font-family: var(--font-impact);
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(23, 63, 104, 0.16);
+}
+
+.home-page .hu-projects .project-content h3 {
+    font-family: var(--font-impact);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    color: var(--ink);
+}
+
+/* ============================================================
+   PREUVE — citation serif géante, chips sticker
+   ============================================================ */
+
+.home-page .hu-proof .testimonial-slide blockquote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
+    line-height: 1.45;
+    color: var(--ink);
+}
+
+.home-page .hu-proof .testimonial-quote-mark {
+    font-family: var(--font-hand);
+    font-size: clamp(4rem, 7vw, 6.5rem);
+    line-height: 0.6;
+    color: var(--red);
+}
+
+.home-page .hu-proof .partner-chip {
+    rotate: -2deg;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 12px 28px rgba(24, 45, 71, 0.1), inset 0 0 0 1.4px rgba(35, 56, 80, 0.1);
+    font-weight: 700;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.home-page .hu-proof .partner-chip:nth-child(even) {
+    rotate: 2.2deg;
+}
+
+.home-page .hu-proof .partner-chip:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(24, 45, 71, 0.15), inset 0 0 0 1.4px rgba(29, 95, 153, 0.3);
+}
+
+/* ============================================================
+   FAQ — cartes numérotées alternées
+   ============================================================ */
+
+.home-page .hu-faq .faq-list {
+    counter-reset: faq;
+}
+
+.home-page .hu-faq .faq-item {
+    position: relative;
+    border-radius: 20px;
+    box-shadow: 0 14px 36px rgba(24, 45, 71, 0.08), inset 0 0 0 1px rgba(35, 56, 80, 0.08);
+}
+
+.home-page .hu-faq .faq-item summary::after {
+    content: counter(hu-faq, decimal-leading-zero);
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    right: 58px;
+    font-family: var(--font-impact);
+    font-size: 1.15rem;
+    letter-spacing: 0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1.4px rgba(23, 63, 104, 0.3);
+    pointer-events: none;
+}
+
+.home-page .hu-faq .faq-item[open] {
+    box-shadow: 0 20px 48px rgba(24, 45, 71, 0.13), inset 0 0 0 1.4px rgba(29, 95, 153, 0.22);
+}
+
+/* ============================================================
+   CONTACT — formulaire sticker, cartes coordonnées
+   ============================================================ */
+
+.home-page .hu-contact .contact-form {
+    border-radius: 26px;
+    rotate: 1deg;
+    box-shadow: 0 30px 70px rgba(24, 45, 71, 0.15), 0 0 0 6px #ffffff, 0 0 0 7px rgba(35, 56, 80, 0.1);
+}
+
+.home-page .hu-contact .contact-cards a,
+.home-page .hu-contact .contact-cards div {
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(24, 45, 71, 0.08), inset 0 0 0 1px rgba(35, 56, 80, 0.08);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.home-page .hu-contact .contact-cards a:hover {
+    transform: translateY(-4px) rotate(-1deg);
+    box-shadow: 0 18px 40px rgba(24, 45, 71, 0.13), inset 0 0 0 1.4px rgba(29, 95, 153, 0.28);
+}
+
+.home-page .hu-contact .contact-visual {
+    border-radius: 40% 60% 55% 45% / 50% 42% 58% 50%;
+    overflow: hidden;
+    border: 6px solid #ffffff;
+    box-shadow: 0 24px 56px rgba(24, 45, 71, 0.17);
+}
+
+.home-page .hu-contact .contact-visual figcaption {
+    border-radius: 16px;
+    rotate: -2deg;
+}
+
+/* ============================================================
+   RESPONSIVE — adaptation mobile & tablette
+   ============================================================ */
+
+@media (max-width: 1180px) {
+    .home-page .hu-pole-1,
+    .home-page .hu-pole-2,
+    .home-page .hu-pole-3,
+    .home-page .hu-pole-4,
+    .home-page .hu-pole-5 {
+        margin-inline: 0;
+    }
+}
+
+@media (max-width: 1080px) {
+    .home-page .hu-system {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-page .hu-system-core {
+        position: relative;
+        top: 0;
+        max-width: 480px;
+        margin-inline: auto;
+    }
+
+    .home-page .hu-method-journey {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-page .hu-method-path {
+        display: none;
+    }
+
+    .home-page .hu-step-low {
+        margin-top: clamp(20px, 3vw, 34px);
+    }
+
+    .home-page .hu-orbit-badge {
+        right: 0;
+        bottom: -8px;
+    }
+
+    .home-page .hu-hero-note {
+        display: none;
+    }
+}
+
+@media (max-width: 720px) {
+    .home-page .hu-line-solid,
+    .home-page .hu-line-outline {
+        font-size: clamp(2.3rem, 11.5vw, 3.4rem);
+    }
+
+    .home-page .hu-line-accent {
+        font-size: clamp(1.55rem, 7.4vw, 2.2rem);
+    }
+
+    .home-page .hu-section-number {
+        font-size: clamp(4.5rem, 17vw, 7rem);
+        top: 10px;
+        right: 4px;
+    }
+
+    .home-page .hu-title-solid {
+        font-size: clamp(2rem, 9vw, 3rem);
+    }
+
+    .home-page .hu-title-script {
+        font-size: clamp(1.8rem, 8vw, 2.6rem);
+    }
+
+    .home-page .hu-method-journey {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+    }
+
+    .home-page .hu-step-low {
+        margin-top: 0;
+    }
+
+    .home-page .hu-step-photo-wrap {
+        width: min(64vw, 200px);
+    }
+
+    .home-page .hu-hero-ctas .hu-btn {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+
+    .home-page .hu-pole-head {
+        flex-wrap: wrap;
+    }
+
+    .home-page .hu-pole-status {
+        order: 3;
+    }
+
+    .home-page .hu-ribbon {
+        rotate: -1.2deg;
+    }
+
+    .home-page .hu-cards-thread {
+        display: none;
+    }
+
+    .home-page .hu-system-cards {
+        padding-left: 0;
+    }
+
+    .home-page .hu-orbit-badge {
+        width: 84px;
+    }
+}
+
+@media (max-width: 420px) {
+    .home-page .hu-eyebrow {
+        letter-spacing: 0.08em;
+        padding: 8px 14px;
+    }
+
+    .home-page .hu-service-chips a {
+        font-size: 0.76rem;
+    }
+}
+
+/* Grand desktop : renforcer la présence typographique */
+
+@media (min-width: 1700px) {
+    .home-page .hu-line-solid,
+    .home-page .hu-line-outline {
+        font-size: clamp(6.4rem, 7vw, 8.2rem);
+    }
+}
+
+/* ============================================================
+   RÉDUCTION DES ANIMATIONS
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .home-page .hu-ribbon-track,
+    .home-page .hu-orbit-badge > svg,
+    .home-page .hu-core-ring,
+    .home-page .hu-core-ring-two {
+        animation: none !important;
+    }
+
+    html.js .home-page .hu-hero-ctas,
+    html.js .home-page .hu-service-chips,
+    html.js .home-page .hu-orbit-badge,
+    html.js .home-page .hu-hero-note {
+        opacity: 1 !important;
+        scale: 1 !important;
+        animation: none !important;
+    }
+}
+
+/* ============================================================
+   CORRECTIFS V2 — hero clair éditorial, titres, écosystème
+   ============================================================ */
+
+/* --- Hero : passage en composition claire éditoriale --- */
+
+.home-page .hero-cinematic {
+    color: var(--text);
+    background: var(--bg);
+}
+
+.home-page .hero-cinematic .hero-backdrop {
+    background: var(--bg);
+}
+
+.home-page .hero-cinematic .hero-bg {
+    opacity: 0.5;
+}
+
+.home-page .hero-cinematic .hero-shade {
+    background:
+        linear-gradient(to bottom, rgba(244, 246, 250, 0.86) 0%, rgba(244, 246, 250, 0.42) 110px, rgba(244, 246, 250, 0) 240px),
+        linear-gradient(90deg, rgba(244, 246, 250, 0.95) 0%, rgba(244, 246, 250, 0.82) 30%, rgba(244, 246, 250, 0.28) 62%, rgba(244, 246, 250, 0.55) 100%),
+        linear-gradient(to top, rgba(244, 246, 250, 0.95) 0%, rgba(244, 246, 250, 0.3) 34%, rgba(244, 246, 250, 0) 66%);
+}
+
+.home-page .hero-cinematic .hero-vignette {
+    background: none;
+}
+
+.home-page .hero-cinematic .hero-copy {
+    width: auto;
+    max-width: 100%;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    color: var(--text);
+    background: none;
+    box-shadow: none;
+}
+
+.home-page .hero-cinematic .hero-layout {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+}
+
+.home-page .hero-cinematic .hero-word {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(23, 63, 104, 0.13);
+    opacity: 1;
+}
+
+.home-page .hero-route {
+    border-color: rgba(23, 63, 104, 0.14);
+}
+
+/* Bulles orbitales : sticker clair sur fond photo */
+
+.home-page .hero-planetary-system .hero-service-node.planet-moon {
+    border: 3px solid #ffffff;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.68);
+    box-shadow:
+        inset 0 0 0 1px rgba(35, 56, 80, 0.08),
+        0 18px 42px rgba(24, 45, 71, 0.2);
+}
+
+.home-page .hero-planetary-system .planet-bg {
+    opacity: 0.34;
+    inset: 6px;
+    width: calc(100% - 12px);
+    height: calc(100% - 12px);
+}
+
+.home-page .hero-planetary-system .planet-moon:hover {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.home-page .hero-planetary-system .planet-moon strong {
+    color: var(--ink);
+    text-shadow: none;
+}
+
+.home-page .hero-planetary-system .orbit-description {
+    color: var(--muted-strong);
+    text-shadow: none;
+}
+
+.home-page .hero-planetary-system .planet-icon {
+    background: var(--blue);
+    color: #ffffff;
+    box-shadow: none;
+}
+
+.home-page .hero-planetary-system .service-orbit {
+    border-color: rgba(23, 63, 104, 0.16);
+}
+
+.home-page .hero-planetary-system .planet-halo {
+    opacity: 0.5;
+}
+
+/* --- Titres de section : script sur sa propre ligne, sans collision --- */
+
+.home-page .hu-section-title {
+    gap: 0.02em;
+}
+
+.home-page .hu-title-script {
+    translate: clamp(10px, 2.4vw, 34px) 0;
+    margin-top: clamp(2px, 0.5vw, 8px);
+    font-size: clamp(1.9rem, 4.2vw, 3.4rem);
+}
+
+/* --- Écosystème : neutraliser l'ancien positionnement absolu --- */
+
+.home-page .hu-system-cards .service-node {
+    position: relative;
+    inset: auto;
+    width: auto;
+    min-height: 0;
+}
+
+.home-page .hu-pole-card {
+    border: none;
+    transition: transform 240ms ease, box-shadow 240ms ease;
+}
+
+.home-page .hu-pole-card:hover {
+    box-shadow: 0 28px 64px rgba(24, 45, 71, 0.16), inset 0 0 0 1px rgba(35, 56, 80, 0.1);
+}
+
+.home-page .hu-pole-head {
+    position: relative;
+    padding-right: 0;
+}
+
+.home-page .hu-pole-titles h3 {
+    font-family: var(--font-condensed);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.home-page .hu-pole-titles strong {
+    text-transform: none;
+    font-size: 0.84rem;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.home-page .hu-pole-status {
+    position: absolute;
+    top: -34px;
+    right: -8px;
+    rotate: 2deg;
+    background: #ffffff;
+    box-shadow: 0 8px 20px rgba(24, 45, 71, 0.12), inset 0 0 0 1.2px rgba(35, 56, 80, 0.12);
+    color: var(--blue);
+}
+
+@media (max-width: 720px) {
+    .home-page .hu-pole-status {
+        position: static;
+        rotate: 0deg;
+        order: 3;
+        box-shadow: inset 0 0 0 1.2px rgba(35, 56, 80, 0.12);
+    }
+}
+
+/* ============================================================
+   CORRECTIFS V3 — FAQ, formes parasites, mots de fond
+   ============================================================ */
+
+/* FAQ : un seul système de numérotation (badges colorés à gauche) */
+
+.home-page .faq-list {
+    counter-reset: faq;
+}
+
+.home-page .hu-faq .faq-item summary::after {
+    content: none;
+}
+
+/* Les anciens grands mots de fond collisionnent avec la numérotation géante */
+
+.home-page .mission-outline-word,
+.home-page .projects-outline-word,
+.home-page .contact-outline-word {
+    display: none;
+}
+
+/* Les barres rouges/bleues décoratives héritées perturbent la composition */
+
+.home-page .mission-shape-red,
+.home-page .mission-shape-blue,
+.home-page .contact-shape-red,
+.home-page .contact-shape-blue {
+    display: none;
+}
+
+/* FAQ : adoucir le décalage latéral hérité pour une lecture plus éditoriale */
+
+@media (min-width: 721px) {
+    .home-page .faq-item-2 { margin-left: 22px; }
+    .home-page .faq-item-4 { margin-left: 30px; }
+}
+
+/* FAQ : retirer la bordure héritée au profit de l'ombre douce */
+
+.home-page .faq-item {
+    border: none;
+}
+
+/* Marquee partenaires : aligner sur le style du ruban principal */
+
+.home-page .partner-marquee {
+    rotate: -1deg;
+}
+
+/* Témoignages : guillemet manuscrit bien visible */
+
+.home-page .testimonial-stage {
+    border-radius: 26px;
+}
+
+/* Correctif piliers : conserver le numéro blanc lisible sur pastille colorée */
+
+.home-page .hu-mission .pillar-card > span,
+.home-page .hu-mission .pillar-card:nth-child(2) > span,
+.home-page .hu-mission .pillar-card:nth-child(3) > span {
+    color: #ffffff;
+    font-size: 1.15rem;
+}

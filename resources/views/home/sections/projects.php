@@ -1,9 +1,10 @@
-<section class="section projects-section" id="projets">
+<section class="section projects-section hu-projects" id="projets">
+    <span class="hu-section-number" aria-hidden="true">04</span>
     <div class="container projects-heading reveal" data-motion="up">
         <span class="section-eyebrow"><?= e($projects['eyebrow'] ?? '') ?></span>
-        <h2>
-            <span>Solutions</span>
-            <em>nées du terrain.</em>
+        <h2 class="hu-section-title">
+            <span class="hu-title-solid">Solutions</span>
+            <span class="hu-title-script">nées du terrain.</span>
         </h2>
         <p><?= e($projects['lead'] ?? '') ?></p>
     </div>

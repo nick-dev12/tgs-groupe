@@ -43,7 +43,7 @@ $orbitalGroups = [
     ['class' => 'orbit-outer', 'nodes' => [$serviceNodes[1], $serviceNodes[3]]],
 ];
 ?>
-<section class="hero hero-cinematic" id="hero" data-hero>
+<section class="hero hero-cinematic hero-universe" id="hero" data-hero>
     <div class="hero-backdrop" aria-hidden="true">
         <img class="hero-bg"
             src="<?= e(asset('img/editorial/dakar-littoral-hero-1600.webp')) ?>"
@@ -56,18 +56,29 @@ $orbitalGroups = [
         <span class="hero-aurora aurora-one"></span>
         <span class="hero-aurora aurora-two"></span>
         <span class="hero-route"></span>
-        <span class="hero-word">Taysir</span>
     </div>
 
-    <div class="container hero-layout">
-        <div class="hero-copy">
-            <span class="section-eyebrow"><?= e($hero['eyebrow'] ?? '') ?></span>
-            <h1>
-                <span class="hero-title-line">Créer,</span>
-                <span class="hero-title-line">digitaliser,</span>
-                <span class="hero-title-line hero-title-accent" data-typewriter>former &amp; accompagner.</span>
+    <div class="container hero-layout hu-hero-layout">
+        <div class="hero-copy hu-hero-copy">
+            <span class="section-eyebrow hu-eyebrow"><?= e($hero['eyebrow'] ?? '') ?></span>
+            <h1 class="hu-hero-title">
+                <span class="hero-title-line hu-line-solid">Créer,</span>
+                <span class="hero-title-line hu-line-outline">digitaliser,</span>
+                <span class="hero-title-line hero-title-accent hu-line-accent" data-typewriter>former &amp; accompagner.</span>
             </h1>
-            <p class="hero-lead"><?= e($hero['lead'] ?? '') ?></p>
+            <div class="hu-hero-ctas">
+                <?php if (!empty($hero['primary_cta'])): ?>
+                    <a class="hu-btn hu-btn-primary magnetic" href="<?= e(url($hero['primary_cta']['url'] ?? '#contact')) ?>">
+                        <?= e($hero['primary_cta']['label'] ?? 'Décrire mon projet') ?>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                    </a>
+                <?php endif; ?>
+                <?php if (!empty($hero['secondary_cta'])): ?>
+                    <a class="hu-btn hu-btn-ghost magnetic" href="<?= e(url($hero['secondary_cta']['url'] ?? '#ecosysteme')) ?>">
+                        <?= e($hero['secondary_cta']['label'] ?? 'Voir les services') ?>
+                    </a>
+                <?php endif; ?>
+            </div>
 
         </div>
 
@@ -104,7 +115,24 @@ $orbitalGroups = [
                     <?php endforeach; ?>
                 </div>
             <?php endforeach; ?>
+
+            <div class="hu-orbit-badge" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                    <defs>
+                        <path id="hu-badge-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"></path>
+                    </defs>
+                    <text><textPath href="#hu-badge-circle">TAYSIR GROUP SERVICES ✦ DAKAR ✦ DEPUIS LE TERRAIN ✦ </textPath></text>
+                </svg>
+                <span class="hu-badge-center">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m-6-6 6 6 6-6"/></svg>
+                </span>
+            </div>
         </div>
+    </div>
+
+    <div class="hu-hero-note" aria-hidden="true">
+        <span class="hu-hand">par ici, l’univers</span>
+        <svg viewBox="0 0 60 44"><path d="M6 6c14 4 30 10 38 28m0 0-9-3m9 3 2-10" fill="none"/></svg>
     </div>
 
     <a class="scroll-indicator" href="#ecosysteme" aria-label="Faire défiler vers l’écosystème">

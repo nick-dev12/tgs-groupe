@@ -1,11 +1,12 @@
 <?php $contactInfo = $site->contact(); ?>
-<section class="section contact-section" id="contact">
+<section class="section contact-section hu-contact" id="contact">
+    <span class="hu-section-number" aria-hidden="true">07</span>
     <div class="container contact-layout">
         <div class="contact-copy reveal" data-motion="left">
             <span class="section-eyebrow"><?= e($contactSection['eyebrow'] ?? '') ?></span>
-            <h2>
-                <span>Parlons</span>
-                <em>ensemble.</em>
+            <h2 class="hu-section-title">
+                <span class="hu-title-solid">Parlons</span>
+                <span class="hu-title-script">ensemble.</span>
             </h2>
             <p><?= e($contactSection['lead'] ?? '') ?></p>
 

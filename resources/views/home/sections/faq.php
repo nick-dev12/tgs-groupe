@@ -1,10 +1,11 @@
-<section class="section faq-section" id="faq">
+<section class="section faq-section hu-faq" id="faq">
+    <span class="hu-section-number" aria-hidden="true">06</span>
     <div class="container faq-layout">
         <div class="faq-intro reveal" data-motion="left">
             <span class="section-eyebrow"><?= e($faq['eyebrow'] ?? '') ?></span>
-            <h2>
-                <span>Avant de</span>
-                <em>démarrer.</em>
+            <h2 class="hu-section-title">
+                <span class="hu-title-solid">Avant de</span>
+                <span class="hu-title-script">démarrer.</span>
             </h2>
             <p>Des réponses directes pour comprendre comment nous travaillons et ce que vous pouvez attendre du premier échange.</p>
 

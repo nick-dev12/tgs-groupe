@@ -1,71 +1,85 @@
-<section class="section ecosystem-section" id="ecosysteme">
+<section class="section ecosystem-section hu-ecosystem" id="ecosysteme">
+    <span class="hu-section-number" aria-hidden="true">01</span>
+
     <div class="container ecosystem-heading reveal" data-motion="up">
         <span class="section-eyebrow"><?= e($ecosystem['eyebrow'] ?? '') ?></span>
-        <h2>
-            <span>Cinq pôles</span>
-            <em>connectés.</em>
+        <h2 class="hu-section-title">
+            <span class="hu-title-solid">Cinq pôles</span>
+            <span class="hu-title-script">connectés.</span>
         </h2>
         <p><?= e($ecosystem['lead'] ?? '') ?></p>
     </div>
 
-    <div class="container ecosystem-constellation">
-        <div class="ecosystem-rings" aria-hidden="true">
-            <span></span>
-            <span></span>
-        </div>
-
-        <div class="ecosystem-core-wrap">
-            <figure class="ecosystem-core reveal" data-motion="scale">
-            <?= $this->partial('partials/editorial-image', [
-                'image' => ['ecosysteme', 'Dans un espace partagé, plusieurs professionnels travaillent sur des activités complémentaires.'],
-                'class' => 'ecosystem-photo',
-            ]) ?>
-            <figcaption>
+    <div class="container hu-system">
+        <div class="hu-system-core reveal" data-motion="left">
+            <div class="hu-core-visual">
+                <span class="hu-core-ring" aria-hidden="true"></span>
+                <span class="hu-core-ring hu-core-ring-two" aria-hidden="true"></span>
+                <figure class="hu-core-photo">
+                    <?= $this->partial('partials/editorial-image', [
+                        'image' => ['ecosysteme', 'Dans un espace partagé, plusieurs professionnels travaillent sur des activités complémentaires.'],
+                        'class' => 'ecosystem-photo',
+                    ]) ?>
+                </figure>
+                <span class="hu-core-sticker" aria-hidden="true">
+                    <strong>TGS</strong>
+                    <span>vision commune</span>
+                </span>
+            </div>
+            <div class="hu-core-caption">
                 <strong>Taysir Group Services</strong>
                 <span>une vision commune, cinq expertises rapprochées</span>
-            </figcaption>
-            </figure>
+            </div>
+            <div class="hu-hand-note" aria-hidden="true">
+                <span class="hu-hand">un seul réseau, cinq terrains de jeu</span>
+                <svg viewBox="0 0 70 40"><path d="M64 4C46 10 26 16 12 32m0 0-4-9m4 9 9-2" fill="none"/></svg>
+            </div>
         </div>
 
-        <?php foreach (($ecosystem['items'] ?? []) as $index => $item): ?>
-            <?php
-            $directions = ['left', 'right', 'left', 'right', 'down'];
-            $direction = $directions[$index] ?? 'up';
-            ?>
-            <article class="service-node service-node-<?= $index + 1 ?> reveal tilt-card"
-                data-accent="<?= e($item['accent'] ?? 'blue') ?>"
-                data-motion="<?= e($direction) ?>"
-                style="--delay: <?= $index * 110 ?>ms">
-                <div class="service-node-topline">
-                    <span class="service-node-number"><?= e($item['number']) ?></span>
-                    <span class="service-node-status"><?= e($item['status']) ?></span>
-                </div>
+        <div class="hu-system-cards">
+            <svg class="hu-cards-thread" viewBox="0 0 60 900" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M30 0 C 55 130 5 260 30 390 S 55 640 30 770 S 40 860 30 900" fill="none"/>
+            </svg>
 
-                <div class="service-node-main">
-                    <?php if (!empty($item['icon'])): ?>
-                        <span class="service-node-icon">
-                            <img src="<?= e(asset('img/editorial/' . $item['icon'] . '.webp')) ?>"
-                                alt="" width="44" height="44" loading="lazy" decoding="async">
-                        </span>
-                    <?php endif; ?>
-                    <div>
-                        <h3><?= e($item['title']) ?></h3>
-                        <strong><?= e($item['tagline']) ?></strong>
+            <?php foreach (($ecosystem['items'] ?? []) as $index => $item): ?>
+                <?php
+                $directions = ['right', 'left', 'right', 'left', 'up'];
+                $direction = $directions[$index] ?? 'up';
+                $tilts = ['-1.8deg', '1.6deg', '-1.2deg', '2deg', '-1.4deg'];
+                ?>
+                <article class="service-node hu-pole-card hu-pole-<?= $index + 1 ?> reveal tilt-card"
+                    data-accent="<?= e($item['accent'] ?? 'blue') ?>"
+                    data-motion="<?= e($direction) ?>"
+                    style="--delay: <?= $index * 110 ?>ms; --tilt: <?= $tilts[$index] ?? '0deg' ?>">
+                    <span class="hu-pole-number" aria-hidden="true"><?= e($item['number']) ?></span>
+
+                    <div class="hu-pole-head">
+                        <?php if (!empty($item['icon'])): ?>
+                            <span class="hu-pole-icon">
+                                <img src="<?= e(asset('img/editorial/' . $item['icon'] . '.webp')) ?>"
+                                    alt="" width="44" height="44" loading="lazy" decoding="async">
+                            </span>
+                        <?php endif; ?>
+                        <div class="hu-pole-titles">
+                            <h3><?= e($item['title']) ?></h3>
+                            <strong><?= e($item['tagline']) ?></strong>
+                        </div>
+                        <span class="hu-pole-status"><?= e($item['status']) ?></span>
                     </div>
-                </div>
 
-                <p><?= e($item['description']) ?></p>
+                    <p><?= e($item['description']) ?></p>
 
-                <?php if (!empty($item['url'])): ?>
-                    <?php $isExternalService = preg_match('#^https?://#i', $item['url']) === 1; ?>
-                    <a class="card-link" href="<?= e($isExternalService ? $item['url'] : url($item['url'])) ?>"<?= $isExternalService ? ' target="_blank" rel="noopener noreferrer"' : '' ?>>
-                        Découvrir
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                    </a>
-                <?php else: ?>
-                    <span class="card-link card-link-muted">Expertise interne</span>
-                <?php endif; ?>
-            </article>
-        <?php endforeach; ?>
+                    <?php if (!empty($item['url'])): ?>
+                        <?php $isExternalService = preg_match('#^https?://#i', $item['url']) === 1; ?>
+                        <a class="card-link hu-pole-link" href="<?= e($isExternalService ? $item['url'] : url($item['url'])) ?>"<?= $isExternalService ? ' target="_blank" rel="noopener noreferrer"' : '' ?>>
+                            Découvrir le pôle
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                        </a>
+                    <?php else: ?>
+                        <span class="card-link card-link-muted">Expertise interne</span>
+                    <?php endif; ?>
+                </article>
+            <?php endforeach; ?>
+        </div>
     </div>
 </section>

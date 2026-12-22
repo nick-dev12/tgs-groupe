@@ -1,9 +1,10 @@
-<section class="section proof-section" id="confiance">
+<section class="section proof-section hu-proof" id="confiance">
+    <span class="hu-section-number" aria-hidden="true">05</span>
     <div class="container proof-heading reveal" data-motion="up">
         <span class="section-eyebrow"><?= e($proof['eyebrow'] ?? '') ?></span>
-        <h2>
-            <span>Ils nous font</span>
-            <em>confiance.</em>
+        <h2 class="hu-section-title">
+            <span class="hu-title-solid">Ils nous font</span>
+            <span class="hu-title-script">confiance.</span>
         </h2>
     </div>
 

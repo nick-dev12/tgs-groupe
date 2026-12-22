@@ -10,6 +10,7 @@ $contactSection = $home->section('contact');
 ?>
 
 <?= $this->partial('home/sections/hero', compact('hero', 'ecosystem')) ?>
+<?= $this->partial('home/sections/ribbon') ?>
 <?= $this->partial('home/sections/ecosystem', compact('ecosystem')) ?>
 <?= $this->partial('home/sections/mission', compact('mission')) ?>
 <?= $this->partial('home/sections/method', compact('method')) ?>
