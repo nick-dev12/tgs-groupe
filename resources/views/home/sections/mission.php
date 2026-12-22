@@ -1,6 +1,4 @@
-<section class="section mission-section hu-mission" id="vision">
-    <span class="hu-section-number" aria-hidden="true">02</span>
-    <div class="container mission-composition">
+<section class="section mission-section hu-mission" id="vision">    <div class="container mission-composition">
         <div class="mission-copy reveal" data-motion="left">
             <span class="section-eyebrow"><?= e($mission['eyebrow'] ?? '') ?></span>
             <h2 class="hu-section-title">

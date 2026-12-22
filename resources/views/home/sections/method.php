@@ -1,6 +1,4 @@
 <section class="section method-section hu-method" id="methode">
-    <span class="hu-section-number" aria-hidden="true">03</span>
-
     <div class="container method-heading reveal" data-motion="up">
         <span class="section-eyebrow"><?= e($method['eyebrow'] ?? '') ?></span>
         <h2 class="hu-section-title">

@@ -1,5 +1,4 @@
 <section class="section ecosystem-section hu-ecosystem" id="ecosysteme">
-    <span class="hu-section-number" aria-hidden="true">01</span>
 
     <div class="container ecosystem-heading reveal" data-motion="up">
         <span class="section-eyebrow"><?= e($ecosystem['eyebrow'] ?? '') ?></span>
@@ -51,33 +50,36 @@
                     data-accent="<?= e($item['accent'] ?? 'blue') ?>"
                     data-motion="<?= e($direction) ?>"
                     style="--delay: <?= $index * 110 ?>ms; --tilt: <?= $tilts[$index] ?? '0deg' ?>">
-                    <span class="hu-pole-number" aria-hidden="true"><?= e($item['number']) ?></span>
+                    <span class="hu-pole-status"><?= e($item['status']) ?></span>
 
-                    <div class="hu-pole-head">
+                    <figure class="hu-pole-photo" aria-hidden="false">
+                        <?= $this->partial('partials/editorial-image', ['image' => $item['image'], 'class' => 'hu-pole-img']) ?>
                         <?php if (!empty($item['icon'])): ?>
                             <span class="hu-pole-icon">
                                 <img src="<?= e(asset('img/editorial/' . $item['icon'] . '.webp')) ?>"
                                     alt="" width="44" height="44" loading="lazy" decoding="async">
                             </span>
                         <?php endif; ?>
+                    </figure>
+
+                    <div class="hu-pole-body">
                         <div class="hu-pole-titles">
                             <h3><?= e($item['title']) ?></h3>
                             <strong><?= e($item['tagline']) ?></strong>
                         </div>
-                        <span class="hu-pole-status"><?= e($item['status']) ?></span>
+
+                        <p><?= e($item['description']) ?></p>
+
+                        <?php if (!empty($item['url'])): ?>
+                            <?php $isExternalService = preg_match('#^https?://#i', $item['url']) === 1; ?>
+                            <a class="card-link hu-pole-link" href="<?= e($isExternalService ? $item['url'] : url($item['url'])) ?>"<?= $isExternalService ? ' target="_blank" rel="noopener noreferrer"' : '' ?>>
+                                Découvrir le pôle
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                            </a>
+                        <?php else: ?>
+                            <span class="card-link card-link-muted">Expertise interne</span>
+                        <?php endif; ?>
                     </div>
-
-                    <p><?= e($item['description']) ?></p>
-
-                    <?php if (!empty($item['url'])): ?>
-                        <?php $isExternalService = preg_match('#^https?://#i', $item['url']) === 1; ?>
-                        <a class="card-link hu-pole-link" href="<?= e($isExternalService ? $item['url'] : url($item['url'])) ?>"<?= $isExternalService ? ' target="_blank" rel="noopener noreferrer"' : '' ?>>
-                            Découvrir le pôle
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                        </a>
-                    <?php else: ?>
-                        <span class="card-link card-link-muted">Expertise interne</span>
-                    <?php endif; ?>
                 </article>
             <?php endforeach; ?>
         </div>

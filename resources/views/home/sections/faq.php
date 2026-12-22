@@ -1,6 +1,4 @@
-<section class="section faq-section hu-faq" id="faq">
-    <span class="hu-section-number" aria-hidden="true">06</span>
-    <div class="container faq-layout">
+<section class="section faq-section hu-faq" id="faq">    <div class="container faq-layout">
         <div class="faq-intro reveal" data-motion="left">
             <span class="section-eyebrow"><?= e($faq['eyebrow'] ?? '') ?></span>
             <h2 class="hu-section-title">

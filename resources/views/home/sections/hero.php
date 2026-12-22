@@ -73,11 +73,6 @@ $orbitalGroups = [
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
                     </a>
                 <?php endif; ?>
-                <?php if (!empty($hero['secondary_cta'])): ?>
-                    <a class="hu-btn hu-btn-ghost magnetic" href="<?= e(url($hero['secondary_cta']['url'] ?? '#ecosysteme')) ?>">
-                        <?= e($hero['secondary_cta']['label'] ?? 'Voir les services') ?>
-                    </a>
-                <?php endif; ?>
             </div>
 
         </div>

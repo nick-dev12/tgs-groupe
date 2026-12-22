@@ -11805,3 +11805,379 @@ html.js .home-page .hu-hero-note {
     color: #ffffff;
     font-size: 1.15rem;
 }
+
+/* ============================================================
+   CORRECTIFS V4 — orbites visibles, bulles nettes, écosystème
+   glassmorphism, numérotations décoratives retirées
+   ============================================================ */
+
+/* --- FAQ : plus de numérotation décorative --- */
+
+.home-page .faq-item summary::before {
+    content: none;
+    display: none;
+}
+
+/* --- Lignes d'orbites visibles sur fond clair --- */
+
+.home-page .hero-planetary-system .service-orbit::before {
+    border: 1.6px dashed rgba(23, 63, 104, 0.26);
+    opacity: 1;
+    box-shadow: none;
+}
+
+.home-page .hero-planetary-system .orbit-outer::before {
+    border-color: rgba(23, 63, 104, 0.15);
+}
+
+/* --- Bulles satellites : images nettes, sans bordure ni voile --- */
+
+.home-page .hero-planetary-system .hero-service-node.planet-moon {
+    border: none;
+    background: none;
+    box-shadow:
+        0 16px 36px rgba(24, 45, 71, 0.28),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.home-page .hero-planetary-system .planet-bg {
+    opacity: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.home-page .hero-planetary-system .planet-moon strong,
+.home-page .hero-planetary-system .planet-moon .orbit-description {
+    color: #ffffff;
+    text-shadow:
+        0 1px 3px rgba(5, 18, 33, 0.75),
+        0 2px 10px rgba(5, 18, 33, 0.55);
+}
+
+.home-page .hero-planetary-system .planet-moon strong {
+    font-weight: 800;
+}
+
+.home-page .hero-planetary-system .planet-moon .planet-icon {
+    box-shadow: 0 4px 12px rgba(5, 18, 33, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+/* --- Géométrie mobile : planète agrandie, bulles rapprochées --- */
+
+@media (max-width: 720px) {
+    .home-page .hero-planetary-system .tgs-planet {
+        width: 42%;
+    }
+
+    .home-page .hero-planetary-system .orbit-inner {
+        width: 71%;
+    }
+
+    .home-page .hero-planetary-system .orbit-outer {
+        width: 77%;
+    }
+
+    .home-page .hero-planetary-system .hero-service-node.planet-moon {
+        width: 72px;
+        height: 72px;
+    }
+}
+
+@media (max-width: 420px) {
+    .home-page .hero-planetary-system .tgs-planet {
+        width: 42%;
+    }
+
+    .home-page .hero-planetary-system .hero-service-node.planet-moon {
+        width: 62px;
+        height: 62px;
+    }
+}
+
+/* ============================================================
+   ÉCOSYSTÈME V2 — cartes verre avec photos sticker
+   ============================================================ */
+
+.home-page .hu-system-cards {
+    padding-left: clamp(30px, 3.5vw, 48px);
+}
+
+.home-page .hu-system-cards::before,
+.home-page .hu-system-cards::after {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+
+.home-page .hu-system-cards::before {
+    top: 4%;
+    right: -6%;
+    width: clamp(240px, 24vw, 380px);
+    aspect-ratio: 1;
+    background: radial-gradient(circle, rgba(29, 95, 153, 0.14) 0%, rgba(29, 95, 153, 0) 68%);
+}
+
+.home-page .hu-system-cards::after {
+    bottom: 8%;
+    left: -10%;
+    width: clamp(220px, 20vw, 330px);
+    aspect-ratio: 1;
+    background: radial-gradient(circle, rgba(243, 156, 18, 0.16) 0%, rgba(243, 156, 18, 0) 68%);
+}
+
+.home-page .hu-pole-card {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 1.8vw, 22px);
+    padding: clamp(16px, 1.9vw, 24px) clamp(18px, 2.2vw, 28px) clamp(16px, 1.9vw, 24px) clamp(60px, 6.5vw, 88px);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.66);
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+        0 22px 52px rgba(24, 45, 71, 0.13);
+}
+
+.home-page .hu-pole-photo {
+    position: absolute;
+    left: clamp(-30px, -2.2vw, -20px);
+    top: 50%;
+    translate: 0 -50%;
+    margin: 0;
+    width: clamp(84px, 8vw, 108px);
+    aspect-ratio: 1;
+    rotate: -4deg;
+}
+
+.home-page .hu-pole-2 .hu-pole-photo,
+.home-page .hu-pole-4 .hu-pole-photo {
+    rotate: 3deg;
+}
+
+.home-page .hu-pole-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    box-shadow: 0 14px 34px rgba(24, 45, 71, 0.22);
+}
+
+.home-page .hu-pole-icon {
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 12px 14px 11px 15px;
+    background: #ffffff;
+    box-shadow: 0 6px 16px rgba(24, 45, 71, 0.2);
+    rotate: 6deg;
+}
+
+.home-page .hu-pole-icon img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.home-page .hu-pole-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.home-page .hu-pole-titles {
+    margin-bottom: 6px;
+}
+
+.home-page .hu-pole-titles h3 {
+    margin: 0;
+    font-family: var(--font-condensed);
+    font-size: clamp(1.08rem, 1.7vw, 1.32rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.12;
+    color: var(--ink);
+}
+
+.home-page .hu-pole-titles strong {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.home-page .hu-pole-card[data-accent="blue"] .hu-pole-titles strong { color: var(--blue); }
+.home-page .hu-pole-card[data-accent="blue-light"] .hu-pole-titles strong { color: var(--blue-bright); }
+.home-page .hu-pole-card[data-accent="orange"] .hu-pole-titles strong { color: #c87e0a; }
+.home-page .hu-pole-card[data-accent="red"] .hu-pole-titles strong { color: var(--red); }
+.home-page .hu-pole-card[data-accent="gray"] .hu-pole-titles strong { color: var(--gray-accent); }
+
+.home-page .hu-pole-body > p {
+    margin: 0 0 10px;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.home-page .hu-pole-status {
+    position: absolute;
+    top: -11px;
+    right: 14px;
+    z-index: 3;
+    rotate: 2deg;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 8px 20px rgba(24, 45, 71, 0.14), inset 0 0 0 1.2px rgba(35, 56, 80, 0.1);
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+    white-space: nowrap;
+}
+
+.home-page .hu-pole-card[data-accent="orange"] .hu-pole-status { color: #c87e0a; }
+.home-page .hu-pole-card[data-accent="red"] .hu-pole-status { color: var(--red); }
+
+.home-page .hu-pole-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--blue-bright);
+}
+
+.home-page .hu-pole-link svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 200ms ease;
+}
+
+.home-page .hu-pole-link:hover svg {
+    transform: translate(2px, -2px);
+}
+
+/* Écosystème responsive : photos ajustées */
+
+@media (max-width: 720px) {
+    .home-page .hu-pole-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: clamp(48px, 12vw, 56px) clamp(18px, 5vw, 24px) clamp(16px, 4.5vw, 22px);
+        gap: 10px;
+    }
+
+    .home-page .hu-pole-photo {
+        left: 16px;
+        top: -22px;
+        translate: none;
+        width: 84px;
+    }
+
+    .home-page .hu-pole-status {
+        top: auto;
+        bottom: -11px;
+        right: 14px;
+    }
+
+    .home-page .hu-system-cards {
+        padding-left: 0;
+        gap: 34px;
+    }
+}
+
+/* ============================================================
+   CORRECTIFS V5 — verre généralisé, formes colorées référence
+   ============================================================ */
+
+/* Effet verre premium sur les cartes clés (sans backdrop-filter :
+   translucidité + surlignage interne + ombres douces) */
+
+.home-page .hu-step-ticket,
+.home-page .faq-item,
+.home-page .hu-mission .pillar-card,
+.home-page .hu-contact .contact-cards a,
+.home-page .hu-contact .contact-cards div,
+.home-page .testimonial-stage,
+.home-page .hu-mission .mission-quote {
+    background: rgba(255, 255, 255, 0.62);
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+        0 20px 48px rgba(24, 45, 71, 0.12);
+}
+
+/* Grande forme colorée douce derrière la photo mission (esprit référence) */
+
+.home-page .hu-mission .mission-collage::before {
+    position: absolute;
+    top: 2%;
+    right: 4%;
+    z-index: -1;
+    width: clamp(240px, 30vw, 460px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    content: "";
+    background: radial-gradient(circle, rgba(227, 27, 35, 0.1) 0%, rgba(227, 27, 35, 0) 66%);
+    pointer-events: none;
+}
+
+.home-page .hu-mission .mission-collage::after {
+    position: absolute;
+    bottom: 6%;
+    left: -4%;
+    z-index: -1;
+    width: clamp(200px, 24vw, 380px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    content: "";
+    background: radial-gradient(circle, rgba(29, 95, 153, 0.12) 0%, rgba(29, 95, 153, 0) 66%);
+    pointer-events: none;
+}
+
+.home-page .hu-mission .mission-collage {
+    position: relative;
+}
+
+/* Forme colorée derrière la composition projets */
+
+.home-page .hu-projects .projects-collage::before {
+    position: absolute;
+    top: -4%;
+    left: 30%;
+    z-index: -1;
+    width: clamp(260px, 30vw, 480px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    content: "";
+    background: radial-gradient(circle, rgba(243, 156, 18, 0.1) 0%, rgba(243, 156, 18, 0) 66%);
+    pointer-events: none;
+}
+
+.home-page .hu-projects .projects-collage {
+    position: relative;
+}
+
+/* La carte FAQ ouverte garde une lisibilité pleine */
+
+.home-page .faq-item[open] {
+    background: rgba(255, 255, 255, 0.86);
+}
